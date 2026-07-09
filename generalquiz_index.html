@@ -1,0 +1,362 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<title>General Quiz 🌿💗</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(120deg,#c8ffd4,#ffc0cb);
+    text-align:center;
+}
+
+.container{
+    background:white;
+    width:90%;
+    max-width:500px;
+    margin:40px auto;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 15px gray;
+}
+
+h1{
+    color:#138808;
+}
+
+input{
+    padding:12px;
+    width:70%;
+    border-radius:10px;
+    border:1px solid gray;
+}
+
+button{
+    cursor:pointer;
+}
+
+.start-btn,#nextBtn{
+    padding:12px 25px;
+    background:#138808;
+    color:white;
+    border:none;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.btn{
+    width:85%;
+    padding:12px;
+    margin:10px;
+    border:none;
+    border-radius:10px;
+    background:#98fb98;
+    font-size:16px;
+}
+
+.btn:hover{
+    background:#ffb6c1;
+}
+
+.correct{
+    background:#32cd32!important;
+    color:white;
+}
+
+.wrong{
+    background:#ff4d4d!important;
+    color:white;
+}
+
+#quizPage,#result,#nextBtn{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Welcome Page -->
+<div class="container" id="welcome">
+
+<h1>🌿 Welcome to General Quiz 💗</h1>
+
+<p>Test your knowledge and enjoy the fun quiz! 🎉</p>
+
+<input id="username" placeholder="Enter your name">
+
+<br>
+
+<button class="start-btn" onclick="startQuiz()">
+Start Quiz 🚀
+</button>
+
+</div>
+
+
+<!-- Quiz Page -->
+<div class="container" id="quizPage">
+
+<h1>🌿 General Quiz 💗</h1>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<button id="nextBtn">Next</button>
+
+
+<div id="result">
+<h2 id="score"></h2>
+<h3 id="reward"></h3>
+</div>
+
+</div>
+
+
+<script>
+
+const questions=[
+
+{
+question:"When you miss your bus, what is the best solution? 🚌",
+answers:[
+["Fight with driver",false],
+["Wait for next bus calmly",true],
+["Stop travelling",false],
+["Go back home",false]
+]
+},
+
+{
+question:"You get a new skill opportunity, what will you do? 🚀",
+answers:[
+["Ignore it",false],
+["Learn and improve",true],
+["Waste time",false],
+["Give up quickly",false]
+]
+},
+
+{
+question:"Which is the largest planet in our solar system? 🌍",
+answers:[
+["Mars",false],
+["Venus",false],
+["Jupiter",true],
+["Earth",false]
+]
+},
+
+{
+question:"Which country is famous for Eiffel Tower? 🗼",
+answers:[
+["India",false],
+["France",true],
+["Japan",false],
+["Brazil",false]
+]
+},
+
+{
+question:"Soori's famous Parotta comedy scene is from which movie? 😂",
+answers:[
+["Rajini Murugan",false],
+["Namma Veettu Pillai",false],
+["Vennila Kabadi Kuzhu",true],
+["Varuthapadatha Valibar Sangam",false]
+]
+},
+
+{
+question:"Soori serious role movie is? 🎬",
+answers:[
+["Sundarapandian",false],
+["Viduthalai",true],
+["Kedi Billa Killadi Ranga",false],
+["Velainu Vandhutta Vellaikaaran",false]
+]
+},
+
+{
+question:"Which technology is changing the future? 🤖",
+answers:[
+["Pager",false],
+["Typewriter",false],
+["Artificial Intelligence (AI)",true],
+["Fax machine",false]
+]
+},
+
+{
+question:"Which Indian mission created history in space exploration? 🚀",
+answers:[
+["Ocean mission",false],
+["Train mission",false],
+["Chandrayaan",true],
+["Road mission",false]
+]
+},
+
+{
+question:"Vijay is popularly known as? 🔥",
+answers:[
+["Superstar",false],
+["Thalapathy",true],
+["Captain",false],
+["Ulaganayagan",false]
+]
+},
+
+{
+question:"Vijay fans are commonly known as? 😎",
+answers:[
+["Kamal Fans",false],
+["Ajith Fans",false],
+["Vijay Fans / Thalapathy Fans",true],
+["Rajini Fans",false]
+]
+}
+
+];
+
+
+let index=0;
+let score=0;
+let username="";
+
+
+function startQuiz(){
+
+username=document.getElementById("username").value;
+
+if(username==""){
+alert("Please enter your name 😊");
+return;
+}
+
+document.getElementById("welcome").style.display="none";
+document.getElementById("quizPage").style.display="block";
+
+loadQuestion();
+
+}
+
+
+function loadQuestion(){
+
+let q=questions[index];
+
+document.getElementById("question").innerHTML=q.question;
+
+let box=document.getElementById("answers");
+
+box.innerHTML="";
+
+document.getElementById("nextBtn").style.display="none";
+
+
+q.answers.forEach(answer=>{
+
+let btn=document.createElement("button");
+
+btn.innerHTML=answer[0];
+
+btn.className="btn";
+
+
+btn.onclick=function(){
+
+document.querySelectorAll(".btn")
+.forEach(b=>b.disabled=true);
+
+
+if(answer[1]){
+
+btn.classList.add("correct");
+score+=10;
+
+}
+else{
+
+btn.classList.add("wrong");
+
+}
+
+document.getElementById("nextBtn").style.display="inline-block";
+
+};
+
+
+box.appendChild(btn);
+
+});
+
+}
+
+
+
+document.getElementById("nextBtn").onclick=function(){
+
+index++;
+
+if(index<questions.length){
+
+loadQuestion();
+
+}
+else{
+
+showResult();
+
+}
+
+};
+
+
+
+function showResult(){
+
+document.getElementById("question").innerHTML=
+"🎉 Congratulations "+username+"!";
+
+
+document.getElementById("answers").innerHTML="";
+
+
+document.getElementById("result").style.display="block";
+
+
+document.getElementById("score").innerHTML=
+"Your Score : "+score+"/100";
+
+
+if(score>=80){
+
+document.getElementById("reward").innerHTML=
+"🏆 Quiz Champion! Amazing Performance!";
+
+}
+
+else if(score>=50){
+
+document.getElementById("reward").innerHTML=
+"🎉 Great Job! Keep Learning!";
+
+}
+
+else{
+
+document.getElementById("reward").innerHTML=
+"😊 Nice Try! Try Again!";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+```
